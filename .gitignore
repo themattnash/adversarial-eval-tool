@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+
+# Eval results (contain model outputs — run locally)
+results/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Editor
+.DS_Store
