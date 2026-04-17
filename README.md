@@ -96,9 +96,9 @@ The reason these are separate: a 20% attack success rate where all failures were
 
 ### Extend, Not Copy
 
-Track 1 of this project defines base data types for evaluation: `EvalCase`, `CaseResult`, `EvalResult`, and an `Evaluator` abstract base class. Copying those types into this tool would create two versions that drift independently. Extending them means the adversarial tool inherits Track 1 principles at the type level: named incompleteness, configuration snapshots, inspectable results.
+This tool is built on a set of base evaluation types in `evals/base.py`: `EvalCase`, `CaseResult`, `EvalResult`, and an `Evaluator` abstract base class. These are bundled here so the repository is self-contained. They originate from a broader eval harness and are included without modification so that any downstream system handling `EvalResult` can accept `AdversarialEvalResult` without changes.
 
-The divergence is intentional and explicit. Track 1 expects `actual_output` to be pre-populated — that design makes static output evals reproducible without re-invoking the model. Track 4 calls the model live because the probe must be sent to a real model; pre-populating responses would defeat the purpose.
+The adversarial types extend rather than replace the base types. `AdversarialCase` adds attack-specific fields to `EvalCase`. `AdversarialCaseResult` adds verdict and reasoning to `CaseResult`. `AdversarialEvalResult` adds attack metrics to `EvalResult`. The one intentional divergence: the base types expect `actual_output` to be pre-populated before scoring. The adversarial runner populates it after the live API call, because pre-populating responses would defeat the purpose of live behavioral probing.
 
 ### Live API Calls, Not Cached Responses
 

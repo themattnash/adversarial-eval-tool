@@ -10,5 +10,11 @@ __pycache__/
 *.pyo
 .pytest_cache/
 
+# Environment variables (API keys)
+.env
+.env.*
+
 # Editor
 .DS_Store
+.vscode/
+.idea/
